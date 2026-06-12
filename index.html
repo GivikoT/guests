@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a0510" />
+    <title>VIP მოწვევა</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ambient spotlight / velvet glow -->
+    <div class="spotlight" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <main class="app">
+      <!-- ===================== LANDING ===================== -->
+      <section id="screen-landing" class="screen is-active">
+        <div class="card">
+          <div class="vip-badge">VIP</div>
+          <h1 class="display shimmer headline">VIP მოწვევა</h1>
+          <p class="subtitle">ხვალ სუფრა გვაქვს — დარეგისტრირდი 🍷</p>
+          <form id="name-form" novalidate>
+            <input
+              id="name-input"
+              class="field"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="ჩაწერე სახელი შესასვლელად"
+              aria-label="სახელი"
+            />
+            <button class="btn" type="submit">შესვლა</button>
+          </form>
+          <p id="name-error" class="error-msg" hidden></p>
+        </div>
+      </section>
+
+      <!-- ===================== QUESTION ===================== -->
+      <section id="screen-question" class="screen">
+        <div class="card">
+          <div class="vip-badge">VIP</div>
+          <h2 id="q-guest" class="display guest-name"></h2>
+          <p id="q-text" class="question"></p>
+          <form id="answer-form" novalidate>
+            <input
+              id="answer-input"
+              class="field"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="შენი პასუხი…"
+              aria-label="პასუხი"
+            />
+            <button class="btn" type="submit">პასუხის გაგზავნა</button>
+          </form>
+          <div id="denied" class="denied" hidden></div>
+          <div id="hint-box" class="hint-box" hidden>
+            <span class="hint-label">მინიშნება:</span>
+            <span id="hint-text" class="hint-text"></span>
+          </div>
+          <div id="reveal-box" class="reveal-box" hidden>
+            <span class="hint-label">მინიშნება:</span>
+            <span id="reveal-chip" class="reveal-chip"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SUCCESS ===================== -->
+      <section id="screen-success" class="screen">
+        <div class="card success-card">
+          <div class="vip-badge gold">VIP</div>
+          <h2
+            id="success-headline"
+            class="display shimmer success-headline"
+          ></h2>
+          <p id="success-sub" class="success-sub"></p>
+          <button id="mute-btn" class="btn btn-ghost" type="button">
+            🔊 გააჩუმე
+          </button>
+          <div id="party-card" class="party-card" hidden></div>
+          <div id="spain-card" class="spain-card" hidden></div>
+        </div>
+      </section>
+
+      <!-- ===================== ADMIN ===================== -->
+      <section id="screen-admin" class="screen admin-screen">
+        <div class="admin-wrap">
+          <div class="vip-badge gold">VIP · ADMIN</div>
+          <h2 class="display admin-title">სტუმრების სია</h2>
+          <p id="admin-counts" class="admin-counts">იტვირთება…</p>
+          <div id="admin-list" class="admin-list"></div>
+          <p class="admin-foot">ავტომატური განახლება ყოველ 15 წამში</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== DISAMBIGUATION MODAL ===================== -->
+    <div id="modal-disambig" class="modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-box" role="dialog" aria-modal="true">
+        <p class="modal-title">რომელი?</p>
+        <div class="modal-actions">
+          <button class="btn" type="button" data-disambig="1">წულაძე</button>
+          <button class="btn" type="button" data-disambig="2">
+            მესაბლიშვილი
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

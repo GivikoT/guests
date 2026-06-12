@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# local preview helper (not part of the site)
+.server.cjs
+
+# dependency dirs (none needed — this is a no-build static site)
+node_modules/
